@@ -1,8 +1,13 @@
 import { Locator, Page } from '@playwright/test'
+import { CommonHelpers } from '../helpers/CommonHelpers'
 
 export abstract class BasePage {
 
-    constructor(protected page: Page) { }
+    protected helpers: CommonHelpers
+
+    constructor(protected page: Page) { 
+        this.helpers = new CommonHelpers(page)
+    }
 
     //Mục đích : Có 1 locatorMap chứa tất cả các locator ( có thể chứa các loại : css, xpath, getBy..)
     //gọi hàm get : sẽ đc gợi ý tất cả các loại locator đó và trả về đúng giá trị đó
