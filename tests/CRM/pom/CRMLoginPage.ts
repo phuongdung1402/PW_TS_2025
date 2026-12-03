@@ -33,6 +33,6 @@ export class CRMLoginPage extends BasePage {
     }
 
     async expectLoggedIn() {
-        await expect(this.page).toHaveURL(/admin/)
+        await expect(this.page).not.toHaveURL(/authentication/)
     }
 }

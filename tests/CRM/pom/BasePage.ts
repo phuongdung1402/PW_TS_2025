@@ -28,7 +28,8 @@ export abstract class BasePage {
             return this.page.locator(locatorDef)
         }
     }
-
+// (locatorName: keyof T) => Locator - Kiểu trả về : 1 function nhận keyof T trả về Locator
+// arrow function : (locatorName: keyof T): Locator =>
 
 
 
@@ -52,7 +53,7 @@ export abstract class BasePage {
 
     protected async clickWithLog(locator: Locator, options?: Parameters<Locator['click']>[0]) {
         await this.logClick(locator)
-        await locator.click()
+        await locator.click(options)
     }
 
     private async getElementInfo(locator: Locator): Promise<string> {

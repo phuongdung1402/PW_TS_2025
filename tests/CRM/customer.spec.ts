@@ -19,6 +19,19 @@ function createRandomUser() {
     }
 }
 
+async function getCompanyNames(page: Page) : Promise<string[]> {
+    const rows = page.locator('tbody tr')
+    const count = await rows.count()
+    const companies : string[] = []
+    for(let i=0;i<count;i++) {
+        const cell = rows.nth(i).locator('td:nth-child(3)')
+        const text = await cell.textContent()
+        companies.push((text || '').trim())
+    }
+    return companies
+}
+
+
 async function loginAndNavigateToNewCustomer(page: Page, tabName: string) {
     await page.goto(LOGIN_URL)
     await expect(page.getByRole('heading', {level: 1})).toContainText('Login')
@@ -28,6 +41,7 @@ async function loginAndNavigateToNewCustomer(page: Page, tabName: string) {
     await expect(page).toHaveURL(/admin/)
     await expect(page.getByRole('img', {name: 'Perfex CRM | Anh Tester Demo'})).toBeVisible()
     await page.locator(`//span[normalize-space(.)='${tabName}']//parent::a`).click()
+    const companies = await getCompanyNames(page)
     await page.getByRole('link', {name: 'New Customer'}).click()
 }
 

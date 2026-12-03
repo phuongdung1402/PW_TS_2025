@@ -47,8 +47,6 @@ export class CRMNewCustomerPage extends BasePage {
         countryButton : (page: Page) => page
         .locator('div.form-group', {hasText: 'Country'})
         .locator('button[data-id="country"]')
-
-
     } as const
 
     public element = this.createLocatorGetter(this.pageLocators)

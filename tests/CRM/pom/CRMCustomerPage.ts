@@ -13,6 +13,7 @@ export class CRMCustomerPage extends BasePage {
     public element = this.createLocatorGetter(this.pageLocators);
 
     async expectOnPage(): Promise<void> {
+        await expect(this.page).toHaveURL(/admin\/clients/)
         await expect(this.element('newCustomerLink')).toBeVisible()
     }
 

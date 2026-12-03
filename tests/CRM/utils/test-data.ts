@@ -24,12 +24,11 @@ export function createFullCustomerInfo(overrides? : Partial<CustomerInfo>) : Cus
         vat: overrides?.vat ?? faker.string.numeric(10),
         website: overrides?.website ?? faker.internet.url(),
         currency : overrides?.currency ?? faker.helpers.arrayElement(['USD', 'EUR']),
-        language : overrides?.language ?? 'Vietmamese',
+        language : overrides?.language ?? 'Vietnamese',
         address: overrides?.address ?? faker.location.streetAddress(),
         city: overrides?.city ?? faker.location.city(),
         state: overrides?.state ?? faker.location.state(),
         zip: overrides?.zip ?? faker.location.zipCode(),
         country: overrides?.country ?? 'Vietnam',
-        ...overrides,
     }
 }

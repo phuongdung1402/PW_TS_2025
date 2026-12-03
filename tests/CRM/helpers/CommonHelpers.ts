@@ -16,6 +16,6 @@ export class CommonHelpers {
             return;
         }
 
-        await this.page.locator(`//a[normalize-space()='${text}']`).first().click
+        await this.page.locator(`//a[normalize-space()='${text}']`).first().click()
     }
 }
